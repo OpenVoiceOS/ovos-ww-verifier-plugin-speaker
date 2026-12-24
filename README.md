@@ -15,7 +15,7 @@ An [OpenVoiceOS](https://github.com/OpenVoiceOS) wake word verifier plugin that 
 uv pip install --prerelease=allow ovos-ww-verifier-plugin-speaker "ovos-dinkum-listener>=0.6.0a1"
 ```
 
-`--prerelease=allow` is necessary because PyPI has only prereleases of this plugin, and `ovos-dinkum-listener` loads verifiers from version 0.6.0a1.
+`--prerelease=allow` lets uv install prereleases. PyPI has only prereleases of this plugin, and `ovos-dinkum-listener` loads verifiers from the prerelease 0.6.0a1.
 
 Run the command in the environment that runs OpenVoiceOS. The first use of a speaker model downloads it from Hugging Face.
 

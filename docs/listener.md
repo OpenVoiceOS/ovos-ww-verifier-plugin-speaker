@@ -1,7 +1,7 @@
 # In the listener
 <!-- agent-hint
 covers: when ovos-dinkum-listener calls the verifier, what each result does, the log lines, and the limits
-source: ovos_ww_verifier_plugin_speaker/__init__.py, OpenVoiceOS/ovos-dinkum-listener:ovos_dinkum_listener/voice_loop/voice_loop.py, OpenVoiceOS/ovos-dinkum-listener:ovos_dinkum_listener/service.py
+source: ovos_ww_verifier_plugin_speaker/__init__.py, OpenVoiceOS/ovos-dinkum-listener:ovos_dinkum_listener/voice_loop/voice_loop.py, OpenVoiceOS/ovos-dinkum-listener:ovos_dinkum_listener/service.py, OpenVoiceOS/ovos-config:ovos_config/mycroft.conf
 generated: no
 verify: python3 docs/check_examples.py
 see: enrollment.md, models.md
@@ -18,7 +18,9 @@ flowchart LR
     B -->|False| D[The listener drops the detection]
 ```
 
-The verifier gets the audio that the wake word engine heard. That is at most the last `listener.wakeword_chunks_to_save` microphone chunks, 15 by default.
+The verifier gets the last microphone chunks up to the detection. It gets at most `listener.wakeword_chunks_to_save` chunks, 15 by default.
+
+The default configuration sets `listener.vad_pre_wake_enabled` to `true`. With this setting, the audio starts after the voice activity detector finds speech. The verifier can then get less audio than the wake word engine got.
 
 A rejected wake word gives no `recognizer_loop:wakeword` message, no listen sound and no recording. No skill sees the activation.
 

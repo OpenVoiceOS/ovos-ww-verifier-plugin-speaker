@@ -19,7 +19,7 @@
 
 ## Setup and test
 
-`.github/workflows/build_tests.yml` installs the built package with the `test` extra and prereleases, then runs `pytest tests/` on Python 3.10, 3.11 and 3.12.
+`.github/workflows/build_tests.yml` installs the built package with the `test` extra and prereleases, then runs `pytest tests/` on each Python version of its matrix.
 
 ```bash
 uv venv
@@ -41,7 +41,7 @@ python3 docs/check_examples.py
 
 ## Rules
 
-- Pull requests go to `dev`. The test, license, OPM and release preview workflows run on them.
+- Pull requests go to `dev`. The test, license, OPM, repository health and release preview workflows run on them.
 - Do not edit `version.py`. The release workflows write it.
 - `opm_check.yml` requires that the plugin manager finds the verifier, and it sets a load time limit of 6000 ms. Keep the `speakeronnx` import inside the methods that use it.
 - `tests/test_unit.py` pins the defaults of `model`, `threshold`, `fail_open`, `sample_rate`, `sample_width` and `channels`, and words of the reject log line.

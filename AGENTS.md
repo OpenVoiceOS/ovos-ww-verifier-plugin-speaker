@@ -41,9 +41,9 @@ python3 docs/check_examples.py
 
 ## Rules
 
-- Pull requests go to `dev`. The test, license, OPM, repository health and release preview workflows run on them.
+- Pull requests go to `dev`. The test, license, OPM, repository health, release preview and label workflows run on them.
 - Do not edit `version.py`. The release workflows write it.
-- `opm_check.yml` requires that the plugin manager finds the verifier, and it sets a load time limit of 6000 ms. Keep the `speakeronnx` import inside the methods that use it.
+- `opm_check.yml` reports if the plugin manager finds a wake word verifier. It reports an error when the plugin import takes more than 6000 ms. The job can pass with these errors, so read its report on the pull request. Keep the `speakeronnx` import inside the methods that use it.
 - `tests/test_unit.py` pins the defaults of `model`, `threshold`, `fail_open`, `sample_rate`, `sample_width` and `channels`, and words of the reject log line.
 - CI does not synthesize audio. `tests/generate_fixtures.py` makes the fixtures on a developer machine, with `edge-tts` and `ffmpeg`.
 - When you change a config key, a default, a command argument, a log line or a public method, change the pages too. `docs/check_examples.py` reports a difference.

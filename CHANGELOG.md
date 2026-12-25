@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a4](https://github.com/OpenVoiceOS/ovos-ww-verifier-plugin-speaker/tree/0.0.4a4) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ww-verifier-plugin-speaker/compare/0.0.4a3...0.0.4a4)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#27](https://github.com/OpenVoiceOS/ovos-ww-verifier-plugin-speaker/pull/27) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a3](https://github.com/OpenVoiceOS/ovos-ww-verifier-plugin-speaker/tree/0.0.4a3) (2026-10-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ww-verifier-plugin-speaker/compare/0.0.4a2...0.0.4a3)
